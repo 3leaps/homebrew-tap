@@ -99,7 +99,8 @@ printf '%s %s\n' decernor "${good_key}" sfetch "${good_key}" spanwit "${good_key
 export TAP_MINISIGN_KEYS_FILE="${keys_file}"
 
 # write_sums <dir> <signing key> <trusted comment> <digest> <name> [<digest> <name> ...]
-write_sums() {
+write_sums()
+{
   local dir="$1" key="$2" comment="$3"
   shift 3
   mkdir -p "${dir}"
@@ -215,11 +216,14 @@ grep -q 'depends_on arch: :arm64' "${spanwit_formula_path}"
 grep -q 'bin.install "spanwit"' "${spanwit_formula_path}"
 grep -q 'system bin/"spanwit", "version"' "${spanwit_formula_path}"
 # Each digest lands on its own platform stanza (catches swapped or truncated hashes).
-assert_stanza() {
+assert_stanza()
+{
   local file="$1"
   local url="$2"
   local digest="$3"
-  if ! grep -A1 "url \"${url}\"" "${file}" | grep -q "sha256 \"${digest}\""
+  local stanza
+  stanza="$(grep -A1 "url \"${url}\"" "${file}")" || stanza=""
+  if ! grep -q "sha256 \"${digest}\"" <<<"${stanza}"
   then
     echo "expected sha256 ${digest} under ${url} in ${file}" >&2
     exit 1
@@ -266,14 +270,15 @@ fi
 
 # Refusals: every case must exit non-zero and leave the formula untouched.
 # expect_refusal <label> <expected error text> <env prefix...>
-expect_refusal() {
+expect_refusal()
+{
   local label="$1"
   local reason="$2"
   shift 2
   local before err
   before="$(shasum -a 256 "${spanwit_formula_path}")"
   if err="$(cd "${tmp_dir}/work" && PATH="${tmp_dir}/bin:${PATH}" SPANWIT_RELEASE_FIXTURE="${spanwit_fixture_path}" "$@" \
-     ruby "${root_dir}/scripts/update-formula.rb" spanwit v0.2.0 2>&1 >/dev/null)"
+    ruby "${root_dir}/scripts/update-formula.rb" spanwit v0.2.0 2>&1 >/dev/null)"
   then
     echo "expected refusal: ${label}" >&2
     exit 1
@@ -291,7 +296,8 @@ expect_refusal() {
     exit 1
   fi
 }
-reset_spanwit_sums() {
+reset_spanwit_sums()
+{
   write_sums "${tmp_dir}/sums/v0.2.0" "${tmp_dir}/good.key" "spanwit v0.2.0 2026-01-01T00:00:00Z" \
     "${dd}" spanwit_0.2.0_darwin_arm64.tar.gz "${de}" spanwit_0.2.0_linux_amd64.tar.gz \
     "${df}" spanwit_0.2.0_linux_arm64.tar.gz "${d0}" spanwit_0.2.0_windows_amd64.zip
@@ -324,7 +330,7 @@ reset_spanwit_sums
 mismatch_fixture="${tmp_dir}/spanwit-mismatch.json"
 sed "s/sha256:${dd}/sha256:${de}/" "${spanwit_fixture_path}" >"${mismatch_fixture}"
 if (cd "${tmp_dir}/work" && PATH="${tmp_dir}/bin:${PATH}" SPANWIT_RELEASE_FIXTURE="${mismatch_fixture}" \
-   ruby "${root_dir}/scripts/update-formula.rb" spanwit v0.2.0) >/dev/null 2>&1
+  ruby "${root_dir}/scripts/update-formula.rb" spanwit v0.2.0) >/dev/null 2>&1
 then
   echo "expected refusal: GitHub digest differs from signed manifest" >&2
   exit 1
@@ -348,7 +354,7 @@ expect_refusal "two pinned keys" "no pinned minisign key" env TAP_MINISIGN_KEYS_
 nosig_fixture="${tmp_dir}/spanwit-nosig.json"
 grep -v 'SHA256SUMS' "${spanwit_fixture_path}" >"${nosig_fixture}"
 if (cd "${tmp_dir}/work" && PATH="${tmp_dir}/bin:${PATH}" SPANWIT_RELEASE_FIXTURE="${nosig_fixture}" \
-   ruby "${root_dir}/scripts/update-formula.rb" spanwit v0.2.0) >/dev/null 2>&1
+  ruby "${root_dir}/scripts/update-formula.rb" spanwit v0.2.0) >/dev/null 2>&1
 then
   echo "expected refusal: release without SHA256SUMS assets" >&2
   exit 1
