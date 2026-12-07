@@ -91,8 +91,19 @@ JSON
 mkdir -p "${tmp_dir}/bin" "${tmp_dir}/work/Formula" "${tmp_dir}/sums"
 
 # Throwaway minisign keys; nothing real is used or written outside tmp_dir.
-minisign -G -W -p "${tmp_dir}/good.pub" -s "${tmp_dir}/good.key" >/dev/null
-minisign -G -W -p "${tmp_dir}/other.pub" -s "${tmp_dir}/other.key" >/dev/null
+# minisign 2.x defaults to SLH-DSA and .minisig2; pass -E for Ed25519 keys
+# matching keys/minisign-pubkeys.txt, and explicit -x when signing.
+minisign_gen()
+{
+  if minisign -v 2>&1 | grep -qE 'minisign [2-9]\.'
+  then
+    minisign -G -W -E "$@"
+  else
+    minisign -G -W "$@"
+  fi
+}
+minisign_gen -p "${tmp_dir}/good.pub" -s "${tmp_dir}/good.key" >/dev/null
+minisign_gen -p "${tmp_dir}/other.pub" -s "${tmp_dir}/other.key" >/dev/null
 good_key="$(sed -n 2p "${tmp_dir}/good.pub")"
 keys_file="${tmp_dir}/keys.txt"
 printf '%s %s\n' decernor "${good_key}" sfetch "${good_key}" spanwit "${good_key}" gonimbus "${good_key}" yamlprims "${good_key}" >"${keys_file}"
@@ -110,7 +121,7 @@ write_sums()
     printf '%s  %s\n' "$1" "$2" >>"${dir}/SHA256SUMS"
     shift 2
   done
-  minisign -S -W -s "${key}" -t "${comment}" -m "${dir}/SHA256SUMS" >/dev/null
+  minisign -S -W -s "${key}" -t "${comment}" -m "${dir}/SHA256SUMS" -x "${dir}/SHA256SUMS.minisig" >/dev/null
 }
 
 d1=1111111111111111111111111111111111111111111111111111111111111111
