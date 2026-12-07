@@ -95,7 +95,9 @@ mkdir -p "${tmp_dir}/bin" "${tmp_dir}/work/Formula" "${tmp_dir}/sums"
 # matching keys/minisign-pubkeys.txt, and explicit -x when signing.
 minisign_gen()
 {
-  if minisign -v 2>&1 | grep -qE 'minisign [2-9]\.'
+  local ver
+  ver="$(minisign -v 2>&1 || true)"
+  if [[ "${ver}" =~ minisign[[:space:]][2-9]\. ]]
   then
     minisign -G -W -E "$@"
   else
