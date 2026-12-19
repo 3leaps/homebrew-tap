@@ -11,19 +11,19 @@ class Canondocs < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/3leaps/canondocs/releases/download/v0.1.2/canondocs-darwin-arm64"
-      sha256 "620f44e4e8eb7ea3b5e77530f53ab195934238ca6cb8a1974b0dca38a374a707"
+      url "https://github.com/3leaps/canondocs/releases/download/v0.2.0/canondocs-darwin-arm64"
+      sha256 "22ce312badea2d7f4d262e4f8a69f482503ebe6a8b7e7c95ce50725a0090b691"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/3leaps/canondocs/releases/download/v0.1.2/canondocs-linux-amd64"
-      sha256 "292dd3f4d1283de2076b5b2d2b2539e16d38a8ce3efccb48687a4b1b0918d2c1"
+      url "https://github.com/3leaps/canondocs/releases/download/v0.2.0/canondocs-linux-amd64"
+      sha256 "534521c118840c00cbe33e3c866b88e053827ba87fb7b8e4efa8b00b24fb105d"
     end
     on_arm do
-      url "https://github.com/3leaps/canondocs/releases/download/v0.1.2/canondocs-linux-arm64"
-      sha256 "b6a761420b14c16a68aa9ec8d79c36ec96bc537d3a6630849f9799d9acee8ff1"
+      url "https://github.com/3leaps/canondocs/releases/download/v0.2.0/canondocs-linux-arm64"
+      sha256 "e13478810281d36913af2024bff97bf5ffcecbf14218192e52b65f124c8b69fa"
     end
   end
 
