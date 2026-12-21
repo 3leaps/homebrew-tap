@@ -11,20 +11,20 @@ class Gonimbus < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/3leaps/gonimbus/releases/download/v0.6.1/gonimbus-darwin-arm64"
-      sha256 "aac5b564d33c61e143c84e12c4d4cabc729dfa53910692bb23c4319082b9d300"
+      url "https://github.com/3leaps/gonimbus/releases/download/v0.6.2/gonimbus-darwin-arm64"
+      sha256 "4dab09da93097e5bbb52e6e13172c48a217ff12a2842b954c5903c97c1045103"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/3leaps/gonimbus/releases/download/v0.6.1/gonimbus-linux-amd64"
-      sha256 "f9e454e32397843cc4418d6a48ad4ecfff22fe99b2c6664d7f71033a6b4d4594"
+      url "https://github.com/3leaps/gonimbus/releases/download/v0.6.2/gonimbus-linux-amd64"
+      sha256 "987c2b3239e6e8b556fb1f23fb472143e450e2389bf17c5ea3c3d66761b7fef3"
     end
 
     on_arm do
-      url "https://github.com/3leaps/gonimbus/releases/download/v0.6.1/gonimbus-linux-arm64"
-      sha256 "980becc1eb45d9b6da53a157c4486bcda4ca957772733ccd516fc6f88d12bc05"
+      url "https://github.com/3leaps/gonimbus/releases/download/v0.6.2/gonimbus-linux-arm64"
+      sha256 "fb8f162fbaa1dfe05bbd020244f8afc1bb90641cc3ad8ccb3f30840eda3c65c4"
     end
   end
 
