@@ -11,20 +11,20 @@ class Yamlprims < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/3leaps/yamlprims/releases/download/v0.5.1/yamlprims-0.5.1-darwin-arm64.tar.gz"
-      sha256 "cba2f6740af837447676a238bc4420472db21a79531a568adfea0649512c53aa"
+      url "https://github.com/3leaps/yamlprims/releases/download/v0.5.2/yamlprims-0.5.2-darwin-arm64.tar.gz"
+      sha256 "69af651ae55e5c3c39864ec8fe390cce987a82fefe585249a6c818462be982d7"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/3leaps/yamlprims/releases/download/v0.5.1/yamlprims-0.5.1-linux-amd64.tar.gz"
-      sha256 "e18d979b522b728e27715d22d4b1d99b1a96d160d51fef11691577afefab35e3"
+      url "https://github.com/3leaps/yamlprims/releases/download/v0.5.2/yamlprims-0.5.2-linux-amd64.tar.gz"
+      sha256 "4607159e977b1d7e86ff8854cf6fda90eb1feea1af36c8d5ccc0d3aee88e4d60"
     end
 
     on_arm do
-      url "https://github.com/3leaps/yamlprims/releases/download/v0.5.1/yamlprims-0.5.1-linux-arm64.tar.gz"
-      sha256 "f7beb6dcf2287bfa6c2ea666000b5dc7b2ea75f0c4dddfa8c24934b3f6187815"
+      url "https://github.com/3leaps/yamlprims/releases/download/v0.5.2/yamlprims-0.5.2-linux-arm64.tar.gz"
+      sha256 "4a8d76e1491b4e1e7e623c58fbc2983afa69dd0b2836f0e75e645e7a868326dd"
     end
   end
 
